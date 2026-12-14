@@ -1,0 +1,375 @@
+/* ---------- Theme colors ---------- */
+
+:root {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --fg: #151a23;
+  --muted: #5d677a;
+  --line: #d8dce3;
+  --accent: #2747d6;
+  --active: #e4e9fb;
+  --panel: #ffffff;
+  --hover: #edf0f6;
+  --shadow: 0 8px 30px rgb(0 0 0 / 0.06);
+  --speed: 0.32s;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12151c;
+  --fg: #eceef3;
+  --muted: #9aa3b5;
+  --line: #2b303c;
+  --accent: #8ea4ff;
+  --active: #222b4a;
+  --panel: #191d26;
+  --hover: #252b38;
+  --shadow: 0 8px 30px rgb(0 0 0 / 0.25);
+}
+
+/* ---------- Base ---------- */
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+button, select, input {
+  font: inherit;
+  color: inherit;
+}
+
+button, select { cursor: pointer; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 11px;
+}
+
+button.btn:hover { background: var(--hover); }
+
+/* ---------- Header ---------- */
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: auto;
+  padding: 22px 24px;
+}
+
+.logo {
+  border: 2px solid var(--fg);
+  padding: 2px 6px 2px 12px;
+  font-size: 1.4rem;
+  letter-spacing: 0.25em;
+}
+
+/* ---------- Layout ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-areas:
+    "video panel"
+    "details .";
+  column-gap: 24px;
+  max-width: 1400px;
+  margin: auto;
+  padding: 12px 24px 40px;
+  animation: fade-up 0.6s var(--ease) both;
+}
+
+.video-wrap {
+  grid-area: video;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+}
+
+video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.details {
+  grid-area: details;
+  min-width: 0;
+}
+
+/* ---------- Timeline ---------- */
+
+.track {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+  margin: 13px 0;
+}
+
+.track button {
+  min-width: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: var(--line);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.track button:hover,
+.track button.active { background: var(--accent); }
+
+.track button:hover { transform: scaleY(1.6); }
+
+/* ---------- Controls and title ---------- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.now {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+h1 {
+  margin: 18px 0 2px;
+  font-size: 1.4rem;
+}
+
+.status {
+  margin: 4px 0 12px;
+  color: var(--muted);
+}
+
+.picker {
+  display: block;
+  color: var(--muted);
+}
+
+/* ---------- Chapter panel ---------- */
+
+.panel {
+  grid-area: panel;
+  display: flex;
+  flex-direction: column;
+  /* Matches the video height without any JavaScript */
+  height: 0;
+  min-height: 100%;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.count {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 5px;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+  flex: 1;
+  padding: 7px 5px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tabs button:hover { background: var(--hover); }
+
+.tabs button.active {
+  background: var(--active);
+  border-color: var(--line);
+  color: var(--accent);
+}
+
+.chapter-list,
+.chapter-group,
+.sub-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapter-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+/* ---------- Chapter rows ---------- */
+
+.chapter-row {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.2s;
+}
+
+.chapter-row:hover { background: var(--hover); }
+
+.chapter-row.active {
+  background: var(--active);
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+.chapter-link,
+.toggle {
+  border: 0;
+  background: transparent;
+}
+
+.chapter-link {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.time {
+  min-width: 3.5em;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Open / close animation ---------- */
+
+.toggle {
+  width: 46px;
+  color: var(--muted);
+}
+
+.toggle::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--speed) var(--ease);
+}
+
+.open .toggle::before {
+  transform: translateY(2px) rotate(225deg);
+}
+
+/* Animating 0fr to 1fr slides to the real content height */
+.sub-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--speed) var(--ease),
+    opacity var(--speed) ease,
+    visibility 0s var(--speed);
+}
+
+.open .sub-wrap {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.sub-list {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sub-list .chapter-link {
+  padding-left: 36px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 400;
+}
+
+.sub-list .active .chapter-link {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* ---------- Animation ---------- */
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "video" "details" "panel";
+    padding: 10px 18px 30px;
+  }
+
+  .panel {
+    height: 420px;
+    min-height: 0;
+    margin-top: 16px;
+  }
+
+  .site-header { padding: 18px; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.15rem; }
+  .tabs button { font-size: 0.68rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
